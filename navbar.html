@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        .royal-nav {
+            background: linear-gradient(135deg, #4a0404 0%, #8b0000 50%, #4a0404 100%);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px double #d4af37;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .nav-container {
+            width: 98%;
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center; /* Links ko center mein rakhega */
+            align-items: center;
+            flex-wrap: nowrap; /* Force karega ki sab ek hi line mein rahe */
+            gap: 20px; /* Professional spacing */
+        }
+
+        .royal-nav a {
+            color: #fdf6e3;
+            font-family: 'Cinzel', serif;
+            font-size: 24px; /* Bada font size jaisa aapne pucha */
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px; /* Readability ke liye spacing */
+            padding: 8px 12px;
+            white-space: nowrap; /* Text ko todkar niche nahi bhejega */
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Royal Hover Effect */
+        .royal-nav a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+            transform: scale(1.05); /* Halka sa zoom professional lagta hai */
+        }
+
+        /* Underline effect */
+        .royal-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 50%;
+            background: #d4af37;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .royal-nav a:hover::after {
+            width: 70%;
+        }
+
+        /* Admin button look */
+        .royal-nav a[href="admin.php"] {
+            border: 2px solid #d4af37;
+            border-radius: 2px;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Choti screen par font adjust karne ke liye */
+        @media (max-width: 1200px) {
+            .royal-nav a { font-size: 18px; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="royal-nav">
+        <div class="nav-container">
+            <a href="index.php">Home</a>
+            <a href="map.php">Map Of Jammu</a>
+            <a href="history.php">Dogra History</a>
+            <a href="culture.php">Dogri Culture</a>
+            <a href="heritage.php">Heritage Sites</a>
+            <a href="rulers.php">Dogra Rulers</a>
+            <a href="timeline.php">Timeline</a>
+            <a href="contact.html">Feedback</a>
+            <a href="admin.php">Admin</a>
+        </div>
+    </nav>
+
+</body>
+</html>

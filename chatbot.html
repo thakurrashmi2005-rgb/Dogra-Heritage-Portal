@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dogra AI Chatbot</title>
+</head>
+<body>
+
+<h2>Dogra Heritage AI Chatbot</h2>
+
+<div id="chat"></div>
+
+<input type="text" id="userInput" placeholder="Ask about Dogra heritage...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+function sendMessage() {
+  var input = document.getElementById("userInput").value;
+
+  var chat = document.getElementById("chat");
+  chat.innerHTML += "<b>You:</b> " + input + "<br>";
+
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", "chatbot.php", true);
+  xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+  xhr.onload = function() {
+    chat.innerHTML += "<b>Bot:</b> " + this.responseText + "<br><br>";
+  }
+
+  xhr.send("message=" + input);
+}
+</script>
+
+</body>
+</html>

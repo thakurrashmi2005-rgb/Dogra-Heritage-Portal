@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Heritage of Jammu</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --royal-maroon: #380101;
+            --antique-gold: #c5a059;
+            --bg-cream: #fdfaf1;
+            --glass-white: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass-white);
+            padding: 50px 40px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            box-shadow: 0 20px 50px rgba(56, 1, 1, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Royal Border Effect */
+        .contact-container::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--antique-gold);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-section span {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 0.7rem;
+            color: var(--antique-gold);
+            font-weight: 700;
+        }
+
+        .header-section h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--royal-maroon);
+            margin: 10px 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .decorative-dot {
+            width: 50px;
+            height: 2px;
+            background: var(--antique-gold);
+            margin: 15px auto;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid #ddd;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.4s ease;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--royal-maroon);
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        textarea.form-control {
+            resize: none;
+            min-height: 100px;
+        }
+
+        /* Professional Submit Button */
+        .btn-shahi {
+            width: 100%;
+            padding: 15px;
+            background: var(--royal-maroon);
+            color: var(--antique-gold);
+            border: 1px solid var(--antique-gold);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-shahi:hover {
+            background: var(--antique-gold);
+            color: var(--royal-maroon);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Footer Link */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--royal-maroon);
+        }
+    </style>
+</head>
+<body>
+
+<div class="contact-container">
+    <div class="header-section">
+        <span>Connect with us</span>
+        <h1>Get in Touch</h1>
+        <div class="decorative-dot"></div>
+    </div>
+
+    <form action="contact.php" method="post">
+        <div class="form-group">
+            <input type="text" name="name" placeholder="Full Name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <input type="email" name="email" placeholder="Email Address" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <textarea name="message" placeholder="Write your message here..." class="form-control" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-shahi">Send Message</button>
+    </form>
+
+    <a href="index.php" class="back-link">← Return to Heritage Portal</a>
+</div>
+
+</body>
+</html>

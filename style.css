@@ -1,0 +1,157 @@
+/* --- GRAND IMPERIAL THEME (PROFESSIONAL & COMPACT) --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Faustina:ital,wght@0,400;0,600;1,400&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Faustina', serif;
+    background-color: #fdf6e3;
+    color: #1a1a1a;
+    line-height: 1.6; /* Balanced line height */
+    overflow-x: hidden;
+}
+
+
+/* --- ROYAL HEADER (REDUCED HEIGHT) --- */
+header {
+    background: linear-gradient(135deg, #4a0404 0%, #2b0202 100%);
+    color: #d4af37;
+    text-align: center;
+    padding: 40px 0; /* Balanced padding */
+    border-bottom: 8px double #d4af37;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 48px;
+    letter-spacing: 6px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* --- HERO SECTION (GRAND BUT COMPACT) --- */
+#hero {
+    position: relative;
+    padding: 60px 40px; /* Reduced vertical padding */
+    margin: 20px auto 40px;
+    width: 96%; /* Extra wide */
+    background: #fff;
+    border: 3px solid #d4af37;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+#hero h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #4a0404;
+    font-size: 56px; 
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+#hero p {
+    font-size: 28px; /* High visibility */
+    color: #3e2723;
+    font-style: italic;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* --- SECTION: THE WIDE ROYAL CARDS --- */
+section {
+    background: #ffffff;
+    padding: 40px 60px; /* Side padding zyada, top/bottom balanced */
+    margin: 30px auto;
+    width: 96%; /* Maximum side-to-side expansion */
+    max-width: 1600px; /* For large screens */
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    border: 1px solid #d4af37;
+    border-left: 15px solid #4a0404; /* The Royal Pillar */
+    height: auto; /* Height will adjust to content automatically */
+}
+
+section h2 {
+    font-family: 'Cinzel', serif;
+    color: #4a0404;
+    font-size: 38px; /* Large professional heading */
+    margin-bottom: 20px;
+    border-bottom: 3px double #d4af37;
+    display: inline-block;
+    padding-right: 50px;
+}
+
+/* --- FONT SIZE UPDATE (MAX READABILITY) --- */
+section pre {
+    white-space: pre-wrap;
+    font-family: 'Faustina', serif;
+    font-size: 24px; /* Pehle se bada font, crystal clear visibility */
+    font-weight: 500;
+    color: #1a1a1a;
+    line-height: 1.7; /* Academic standard */
+    text-align: justify;
+}
+
+/* --- MAP & IMAGES FRAME --- */
+.jammu-map {
+    margin: 20px 0;
+    padding: 10px;
+    border: 4px double #d4af37;
+    background: #fff;
+}
+
+.jammu-map img {
+    width: 100%;
+    height: auto;
+    max-height: 600px; /* Map ko zyada lamba hone se rokega */
+    object-fit: contain; /* Sab kuch visible rakhega */
+}
+
+/* --- LISTS (ROYAL BULLS) --- */
+ul li {
+    font-size: 26px; /* Bada font */
+    color: #4a0404;
+    margin-bottom: 15px;
+    padding-left: 40px;
+    position: relative;
+}
+
+ul li::before {
+    content: '◈';
+    position: absolute;
+    left: 0;
+    color: #d4af37;
+    font-size: 32px;
+}
+
+/* --- GALLERY GRID (PROFESSIONAL CARDS) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border: 5px solid #fff;
+    outline: 1px solid #d4af37;
+}
+
+
+/* --- FOOTER --- */
+footer {
+    background: #2b0202;
+    color: #d4af37;
+    padding: 30px 0;
+    margin-top: 40px;
+    text-align: center;
+    border-top: 5px double #d4af37;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
