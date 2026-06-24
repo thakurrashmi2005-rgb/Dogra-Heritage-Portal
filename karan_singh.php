@@ -168,7 +168,7 @@
 </head>
 <body>
 
-<a href="culture.php" class="btn-back">← THE ARCHIVE</a>
+
 
 <header>
     <h1>Dr. Karan Singh</h1>

@@ -173,7 +173,7 @@
 </head>
 <body>
 
-<a href="culture.php" class="btn-back">← ARCHIVE</a>
+
 
 <header>
     <h1>Maharaja Hari Singh</h1>

@@ -178,7 +178,7 @@
 </head>
 <body>
 
-<a href="culture.php" class="btn-back">← ARCHIVE</a>
+
 
 <header>
     <h1>Maharaja Gulab Singh</h1>

@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Faustina:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         .royal-nav {
@@ -27,7 +30,7 @@
             gap: 20px; /* Professional spacing */
         }
 
-        .royal-nav a {
+        .royal-nav a, .dropbtn {
             color: #fdf6e3;
             font-family: 'Cinzel', serif;
             font-size: 24px; /* Bada font size jaisa aapne pucha */
@@ -39,17 +42,20 @@
             white-space: nowrap; /* Text ko todkar niche nahi bhejega */
             transition: all 0.3s ease;
             position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
         }
 
         /* Royal Hover Effect */
-        .royal-nav a:hover {
+        .royal-nav a:hover, .dropdown:hover .dropbtn {
             color: #d4af37;
             text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
             transform: scale(1.05); /* Halka sa zoom professional lagta hai */
         }
 
-        /* Underline effect */
-        .royal-nav a::after {
+        /* Underline effect (Links & Dropdown Button common element) */
+        .royal-nav a::after, .dropbtn::after {
             content: '';
             position: absolute;
             width: 0;
@@ -61,7 +67,7 @@
             transform: translateX(-50%);
         }
 
-        .royal-nav a:hover::after {
+        .royal-nav a:hover::after, .dropdown:hover .dropbtn::after {
             width: 70%;
         }
 
@@ -72,9 +78,99 @@
             background: rgba(212, 175, 55, 0.1);
         }
 
+        /* --- EXCLUSIVE DROPDOWN SYSTEM ARCHITECTURE --- */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn i {
+            font-size: 16px;
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+            color: #d4af37;
+        }
+
+        /* Hover karne par drop down arrow smoothly flip hoga */
+        .dropdown:hover .dropbtn i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: linear-gradient(180deg, #4a0404 0%, #310202 100%);
+            min-width: 280px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            border: 1px solid #d4af37;
+            border-top: 3px solid #d4af37;
+            border-radius: 4px;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%); /* Menu ko custom text ke bilkul center align rakhta hai */
+            overflow: hidden;
+            padding: 5px 0;
+        }
+
+        .dropdown-content a {
+            color: #fdf6e3;
+            font-family: 'Faustina', serif; /* Sub-items ke liye readable elegant text design */
+            font-size: 18px;
+            font-weight: 500;
+            padding: 14px 20px;
+            text-transform: none; /* Pure classical readable formats ke liye lowercase allowed */
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        /* Premium hover inside drop down overlay list */
+        .dropdown-content a:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37 !important;
+            padding-left: 28px; /* High-end push horizontal layout movement */
+            transform: none;
+            text-shadow: none;
+        }
+
+        .dropdown-content a i {
+            font-size: 16px;
+            color: #d4af37;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Show Dropdown with Cinematic Slide-Fade Animation */
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: royalFadeSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes royalFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
         /* Choti screen par font adjust karne ke liye */
         @media (max-width: 1200px) {
-            .royal-nav a { font-size: 18px; gap: 10px; }
+            .royal-nav a, .dropbtn { font-size: 18px; gap: 10px; }
+            .dropdown-content { min-width: 220px; }
+            .dropdown-content a { font-size: 15px; }
         }
     </style>
 </head>
@@ -85,7 +181,16 @@
             <a href="index.php">Home</a>
             <a href="map.php">Map Of Jammu</a>
             <a href="history.php">Dogra History</a>
-            <a href="culture.php">Dogri Culture</a>
+            
+            <div class="dropdown">
+                <a href="culture.php" class="dropbtn" style="display: inline-block;">Dogri Culture <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="culture.php#architecture"><i class="fa-solid fa-gopuram"></i> Art & Architecture</a>
+                    <a href="duggar_dhwani.php#vani-archive"><i class="fa-solid fa-radio"></i> The Vāṇī Archive (Audio)</a>
+                    <a href="food.php"><i class="fa-solid fa-bowl-food"></i> Imperial Cuisine</a>
+                </div>
+            </div>
+
             <a href="heritage.php">Heritage Sites</a>
             <a href="rulers.php">Dogra Rulers</a>
             <a href="timeline.php">Timeline</a>
