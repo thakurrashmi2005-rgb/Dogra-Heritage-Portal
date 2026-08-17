@@ -42,10 +42,10 @@ Dogra culture reflects a unique combination of Hindu traditions, Rajput values, 
       <pre>
 
 <ul>
-<li>Maharaja Gulab Singh</li>
-<li>Maharaja Ranbir Singh</li>
-<li>Maharaja Pratap Singh</li>
-<li>Maharaja Hari Singh</li>
+<li><a href="gulab_singh.php" class="ruler-link">Maharaja Gulab Singh</a></li>
+<li><a href="ranbir_singh.php" class="ruler-link">Maharaja Ranbir Singh</a></li>
+<li><a href="pratap_singh.php" class="ruler-link">Maharaja Pratap Singh</a></li>
+<li><a href="hari_singh.php" class="ruler-link">Maharaja Hari Singh</a></li>
 </ul>
 </section>
  

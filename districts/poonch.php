@@ -1,74 +1,274 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Poonch Heritage Sites</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poonch District Heritage | The Frontier Realm</title>
 
 <link rel="stylesheet" href="../css/style.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Pannellum 360 Library (CSS & JS CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
 <style>
-.container{
-width:85%;
-margin:auto;
+:root {
+    --royal-maroon: #3d0101;
+    --antique-gold: #c5a059;
+    --soft-cream: #fdfaf1;
+    --deep-black: #0a0101;
+    --text-gray: #4a4a4a;
 }
 
-h1{
-text-align:center;
-color:#8B0000;
-margin-top:20px;
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--soft-cream);
+    background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+    font-family: 'Montserrat', sans-serif;
+    color: var(--deep-black);
 }
 
-/* Back Button */
-.back{
-margin:20px;
+header {
+    padding: 50px 20px 30px;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(61, 1, 1, 0.05), transparent);
+    position: relative;
 }
 
-.back a{
-text-decoration:none;
-background:#8B0000;
-color:white;
-padding:10px 20px;
-border-radius:5px;
-font-weight:bold;
+header span {
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-size: 0.85rem;
+    color: var(--antique-gold);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 12px;
 }
 
-.back a:hover{
-background:#a52a2a;
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--royal-maroon);
+    margin: 0;
+    letter-spacing: 2px;
+    font-weight: 800;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-margin-top:30px;
+.gold-divider {
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+    margin: 20px auto 40px;
 }
 
-.card{
-background:white;
-border-radius:12px;
-box-shadow:0 4px 12px rgba(0,0,0,0.1);
-overflow:hidden;
-transition:0.3s;
+.container {
+    max-width: 1350px;
+    margin: 0 auto 80px;
+    padding: 0 30px;
 }
 
-.card:hover{
-transform:translateY(-5px);
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
 }
 
-.card img{
-width:100%;
-height:180px;
-object-fit:cover;
+.card {
+    background: #ffffff;
+    border-radius: 0px; 
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(197, 160, 89, 0.2);
 }
 
-.card h3{
-padding:10px;
-color:#8B0000;
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(61, 1, 1, 0.12);
+    border-color: var(--antique-gold);
 }
 
-.card p{
-padding:0 10px 15px;
-font-size:14px;
-color:#333;
+.img-container {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background-color: var(--deep-black);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease, opacity 0.5s ease;
+    opacity: 0.9;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+    opacity: 0.75;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(61, 1, 1, 0.85);
+    color: var(--antique-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--antique-gold);
+}
+
+/* 360° Trigger Button */
+.btn-360-trigger {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: var(--royal-maroon);
+    color: var(--antique-gold);
+    border: 1px solid var(--antique-gold);
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+}
+
+.btn-360-trigger:hover {
+    background: var(--antique-gold);
+    color: var(--royal-maroon);
+}
+
+.card-content {
+    padding: 25px 20px;
+    border-top: 3px solid var(--royal-maroon);
+}
+
+.card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    color: var(--royal-maroon);
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-gray);
+    margin: 0 0 20px;
+}
+
+.explore-link {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--royal-maroon);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--antique-gold);
+    padding-bottom: 4px;
+    transition: 0.3s;
+}
+
+.explore-link:hover {
+    color: var(--antique-gold);
+    border-bottom-color: var(--royal-maroon);
+}
+
+/* ------------------------------------
+   360° MODAL POPUP STYLES
+------------------------------------ */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 1, 1, 0.92);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    height: 82vh;
+    background: var(--soft-cream);
+    border: 2px solid var(--antique-gold);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--royal-maroon);
+    color: var(--antique-gold);
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--antique-gold);
+    z-index: 10;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.close-modal {
+    background: transparent;
+    border: 1px solid var(--antique-gold);
+    color: var(--antique-gold);
+    font-size: 1.4rem;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    background: var(--antique-gold);
+    color: var(--royal-maroon);
+}
+
+#panorama-viewer {
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        height: 75vh;
+    }
 }
 </style>
 
@@ -76,46 +276,168 @@ color:#333;
 
 <body>
 
-<!-- Back Button -->
-<div class="back">
-<a href="../districts.php">⬅ Back to Districts</a>
-</div>
-
-<h1>Poonch District Heritage Sites</h1>
+<header>
+    <span>Land of Lakes & Fortresses</span>
+    <h1>Poonch District Heritage Sites</h1>
+    <div class="gold-divider"></div>
+</header>
 
 <div class="container">
 <div class="grid">
 
 <!-- Poonch Fort -->
 <div class="card">
-<img src="../images/poonch-fort.jpg">
-<h3>Poonch Fort</h3>
-<p>Historic Mughal-era fort known for its grand architecture.</p>
+    <div class="img-container">
+        <img src="../districts_images/poonch/poonch fort.jpg" alt="Poonch Fort">
+        <span class="badge">Royal Citadel</span>
+        <button class="btn-360-trigger" onclick="open360Modal('../districts_images/poonch/poonch fort.jpg', 'Poonch Fort 360° View')">
+            🔄 360° View
+        </button>
+    </div>
+    <div class="card-content">
+        <h3>Poonch Fort</h3>
+        <p>A majestic stronghold founded by Raja Rustam Khan in 1596, reflecting a unique fusion of Mughal, Sikh, and Dogra architectural styles perched above the town.</p>
+        <a href="#" class="explore-link">Historical Review</a>
+    </div>
 </div>
 
-<!-- Mughal Road -->
+<!-- Peer Ki Gali -->
 <div class="card">
-<img src="../images/mughal-road.jpg">
-<h3>Mughal Road</h3>
-<p>Ancient route used by Mughal emperors connecting Kashmir with plains.</p>
+    <div class="img-container">
+        <img src="../districts_images/poonch/Peer-Ki-Gali.jpeg" alt="Peer Ki Gali">
+        <span class="badge">High Mountain Pass</span>
+        <button class="btn-360-trigger" onclick="open360Modal('../districts_images/poonch/Peer-Ki-Gali.jpeg', 'Peer Ki Gali 360° View')">
+            🔄 360° View
+        </button>
+    </div>
+    <div class="card-content">
+        <h3>Peer Ki Gali</h3>
+        <p>The highest point on the historic Mughal Road (11,400 ft), celebrated for its sweeping alpine meadows and the legendary shrine of Sheikh Ahmed Karim.</p>
+        <a href="#" class="explore-link">Discover Pass</a>
+    </div>
 </div>
 
-<!-- Noori Chamb -->
+<!-- Girgan Dhok -->
 <div class="card">
-<img src="../images/noori-chamb.jpg">
-<h3>Noori Chamb</h3>
-<p>Beautiful waterfall associated with Mughal history.</p>
+    <div class="img-container">
+        <img src="../districts_images/poonch/Girgan-Dhok.jpeg" alt="Girgan Dhok">
+        <span class="badge">Valley of Lakes</span>
+        <button class="btn-360-trigger" onclick="open360Modal('../districts_images/poonch/Girgan-Dhok.jpeg', 'Girgan Dhok 360° View')">
+            🔄 360° View
+        </button>
+    </div>
+    <div class="card-content">
+        <h3>Girgan Dhok</h3>
+        <p>An enchanting alpine valley renowned as the 'Valley of Seven Lakes', featuring pristine glacial water bodies like Bhag Sar and Sukhsar in high altitudes.</p>
+        <a href="#" class="explore-link">Explore Lakes</a>
+    </div>
 </div>
 
-<!-- Loran Valley -->
+<!-- Noori Chamb Waterfall -->
 <div class="card">
-<img src="../images/loran-valley.jpg">
-<h3>Loran Valley</h3>
-<p>Scenic valley rich in natural beauty and heritage.</p>
+    <div class="img-container">
+        <img src="../districts_images/poonch/Noor-Chamb-waterfall.jpeg" alt="Noori Chamb Waterfall">
+        <span class="badge">Royal Cascade</span>
+        <button class="btn-360-trigger" onclick="open360Modal('../districts_images/poonch/Noor-Chamb-waterfall.jpeg', 'Noor Chamb 360° View')">
+            🔄 360° View
+        </button>
+    </div>
+    <div class="card-content">
+        <h3>Noori Chamb Waterfall</h3>
+        <p>A spectacular natural waterfall named after Mughal Empress Noor Jahan, who was spellbound by its cascading waters and frequently halted here on royal travels.</p>
+        <a href="#" class="explore-link">Cascade History</a>
+    </div>
+</div>
+
+<!-- Gurdwara Nangali Sahib -->
+<div class="card">
+    <div class="img-container">
+        <img src="../districts_images/poonch/Gurdwara-Nangali-Sahib.jpeg" alt="Gurdwara Nangali Sahib">
+        <span class="badge">Spiritual Sanctuary</span>
+        <button class="btn-360-trigger" onclick="open360Modal('../districts_images/poonch/Gurdwara-Nangali-Sahib.jpeg', 'Gurdwara Nangali Sahib 360° View')">
+            🔄 360° View
+        </button>
+    </div>
+    <div class="card-content">
+        <h3>Gurdwara Nangali Sahib</h3>
+        <p>Established in 1803 by Thakur Bhai Mela Singh Ji, this revered Sikh pilgrimage centre serves as a vital beacon of faith, unity, and spiritual solace in the region.</p>
+        <a href="#" class="explore-link">Sacred Archives</a>
+    </div>
 </div>
 
 </div>
 </div>
+
+<!-- 360° MODAL POPUP CONTAINER -->
+<div id="modal360" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">360° Virtual Tour</h2>
+            <button class="close-modal" onclick="close360Modal()">&times;</button>
+        </div>
+        <div id="panorama-viewer"></div>
+    </div>
+</div>
+
+<!-- 360° VIEWER SCRIPT -->
+<script>
+let pannellumViewer = null;
+
+function open360Modal(imagePath, title) {
+    const modal = document.getElementById('modal360');
+    document.getElementById('modalTitle').innerText = title;
+    modal.style.display = 'flex';
+
+    // Delay initialization to ensure the viewer container has correct dimensions
+    setTimeout(() => {
+        if (pannellumViewer) {
+            pannellumViewer.destroy();
+        }
+
+        try {
+            pannellumViewer = pannellum.viewer('panorama-viewer', {
+                "type": "equirectangular",
+                "panorama": imagePath,
+                "autoLoad": true,
+                "autoRotate": -3,
+                "compass": false,
+                "showZoomCtrl": true,
+                "showFullscreenCtrl": true,
+                "haov": 360,
+                "vaov": 180
+            });
+        } catch (e) {
+            console.log("360 Viewer Initialization Error:", e);
+        }
+    }, 100);
+}
+
+function close360Modal() {
+    const modal = document.getElementById('modal360');
+    modal.style.display = 'none';
+    if (pannellumViewer) {
+        try {
+            pannellumViewer.destroy();
+        } catch(e) {}
+        pannellumViewer = null;
+    }
+}
+
+// Close Modal on Outside Click
+window.onclick = function(event) {
+    const modal = document.getElementById('modal360');
+    if (event.target === modal) {
+        close360Modal();
+    }
+}
+
+// Close Modal on Escape Key
+window.addEventListener('keydown', function(event) {
+    if (event.key === "Escape") {
+        close360Modal();
+    }
+});
+</script>
 
 </body>
 </html>

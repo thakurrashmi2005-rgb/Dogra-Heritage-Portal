@@ -168,6 +168,8 @@
                 <div class="card-content">
                     <h4>Basohli Miniature Painting</h4>
                     <p>Known for intense colors and deep expressions, it is the crown jewel of Pahari art traditions.</p>
+                     <a href="basohli_miniature_art.php" class="btn">Learn More</a>
+
                 </div>
             </div>
             <div class="heritage-card">
@@ -264,6 +266,7 @@
                 <div class="card-content">
                     <h4>Dhol & Nagara</h4>
                     <p>The drums of war and wedding, providing a thunderous foundation to Dogra life.</p>
+                    <a href="dhol_and_nagara.php" class="btn">Explore Legacy →</a> 
                 </div>
             </div>
             <div class="heritage-card">
@@ -271,6 +274,7 @@
                 <div class="card-content">
                     <h4>The Chimta</h4>
                     <p>Metallic tongs that create the sharp, rhythmic pulse of folk bhajans and songs.</p>
+                    <a href="chimta.php" class="btn">Explore Legacy →</a> 
                 </div>
             </div>
             <div class="heritage-card">
@@ -278,6 +282,7 @@
                 <div class="card-content">
                     <h4>The Dholki</h4>
                     <p>The soul of the women’s quarters, accompanying songs of birth and marriage.</p>
+                    <a href="dholki.php" class="btn">Explore Legacy →</a> 
                 </div>
             </div>
         </div>
@@ -309,6 +314,7 @@
                 <div class="card-content">
                     <h4>Traditional Games</h4>
                     <p>The spirit of Pithu, Gulli-Danda, Kanchay, Chappar, and Santoli.</p>
+                    <a href="traditional_games.php" class="btn">Learn more</a>
                 </div>
             </div>
         </div>
